@@ -16,7 +16,7 @@ import { Button } from '../components/Button';
 import { ProgressBar } from '../components/ProgressBar';
 import { formatBytes } from '../utils/formatters';
 
-const API_URL = 'http://127.0.0.1:8000';
+const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 const ALLOWED_EXTENSIONS = ['.pdf', '.docx'];
@@ -237,7 +237,7 @@ export const UploadPage = () => {
         error.message.toLowerCase().includes('fetch')
       ) {
         setErrorMessage(
-          'Cannot connect to the backend. Please make sure your FastAPI server is running at http://127.0.0.1:8000.'
+          'Cannot connect to the backend. Please try again in a moment.'
         );
       } else {
         setErrorMessage(
